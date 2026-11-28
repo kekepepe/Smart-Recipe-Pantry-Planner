@@ -46,7 +46,7 @@ Home cooks frequently have ingredients on hand yet still spend time manually cro
 | **Multi-Recipe Shopping List & Purchased Marks** | Save multiple recipes into one combined list, sum shared ingredients before subtracting pantry stock once, and check off **Purchased** items that persist across refreshes/restarts without mutating pantry stock. Automatically flags quantity changes and unit conflicts. |
 | **Full EN / 简体中文 Bilingual UI** | One-click language switcher persisted in `localStorage` with pre-paint `<html lang>` sync and 100% localized recipes, ingredients, taxonomy, nutrition labels, and status messages. |
 | **Local Offline Sign-In** | Optional single-user local account per SQLite database with hashed password storage, "Remember me" auto-login (30-day revocable token), password change, and automatic preservation of existing pantry/shopping data on upgrade. |
-| **Offline Lite & Desktop Editions** | **Lite native installers (`v1.0.4`, ~28 MB `.dmg` / `.exe`)** reuse your system Node.js (`22.14+` in `22.x`) and default browser with zero terminal window, menu-bar/tray controls, and one-click in-app incremental updates with automatic rollback. Standalone Electron installers (`v1.0.1`) remain available for machines without Node.js. |
+| **Offline Lite & Desktop Editions** | **Lite native installers (`v1.0.4`, ~24–30 MB `.dmg` / `.exe`)** reuse your system Node.js (`22.14+` in `22.x`) and default browser with zero terminal window, menu-bar/tray controls, and one-click in-app incremental updates with automatic rollback. **Full standalone Electron installers (`v1.0.4`, ~155 MB `.dmg` / `.exe`)** are published on the same release for machines without Node.js. |
 
 ---
 
@@ -105,9 +105,14 @@ Pre-built offline **Lite** native installers (~28 MB) for **macOS (Apple Silicon
 > **In-App Incremental Updates (Lite `v1.0.2+`)**
 > Lite stays offline by default. When online, click **Check updates** in the header to download and verify lightweight app bundles (`Pantry-and-Plate-1.0.4-Lite-Bundle.tar.gz`) via `lite-update-manifest.json` with SHA-256 verification and automatic rollback—stored in your writable user data directory while keeping the installed app and `pantry.sqlite` untouched.
 
-### Standalone Electron Installers (No Node.js Required)
+### Standalone Electron Installers (`v1.0.4`, No Node.js Required)
 
-If your machine does not have Node.js installed, full offline Electron installers (~155 MB) remain available on [**Release `v1.0.1`**](https://github.com/kekepepe/Smart-Recipe-Pantry-Planner/releases/tag/v1.0.1) (`Pantry-and-Plate-1.0.1-mac-arm64.dmg` and `Pantry-and-Plate-1.0.1-win-x64.exe`).
+If your machine does not have Node.js installed, full offline Electron installers (~155 MB) are published on the same [**`v1.0.4` Release**](https://github.com/kekepepe/Smart-Recipe-Pantry-Planner/releases/latest):
+
+| Platform | Target OS / Arch | Standalone Installer Asset (`v1.0.4`) | Notes |
+| --- | --- | --- | --- |
+| **macOS** | macOS 15+ (`arm64` Apple Silicon) | `Pantry-and-Plate-1.0.4-mac-arm64.dmg` | Drag **Pantry & Plate** to *Applications*. Ad-hoc signed: on first launch, use **Right-click → Open** or allow in *System Settings → Privacy & Security*. |
+| **Windows** | Windows 11 (`x64`) | `Pantry-and-Plate-1.0.4-win-x64.exe` | Run the NSIS installer (supports `/S /currentuser` silent install). Unsigned build: verify `SHA256SUMS.txt`, then choose **More info → Run anyway** if SmartScreen prompts. |
 
 > [!NOTE]
 > **Upgrading & Local Data Storage**
